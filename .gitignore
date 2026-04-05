@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+release/
+dist/
+dist-web/
+
+# PyInstaller
+pyinstaller/build/
+pyinstaller/dist/
+pyinstaller/__pycache__/
+*.pyc
+
+# Electron
+*.asar
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python venv
+.venv/
+.backend.conf
+
+# Vendor — wheel is checked in so CI can build without external deps
+# vendor/*.whl
+
+# Environment
+.env
+.env.local
+
+# Test
+coverage/

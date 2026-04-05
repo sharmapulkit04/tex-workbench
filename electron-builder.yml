@@ -1,0 +1,37 @@
+appId: com.texworkbench.app
+productName: TEX Workbench
+copyright: Copyright © 2024
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - out/**/*
+
+extraResources:
+  - from: pyinstaller/dist/tex-parse-api
+    to: tex-parse-api
+    filter:
+      - "**/*"
+
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  artifactName: "${productName}-${version}-${arch}.${ext}"
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+afterPack: scripts/fix-permissions.js
