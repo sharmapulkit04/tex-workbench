@@ -26,7 +26,10 @@ a = Analysis(
     ],
     hiddenimports=[
         "tex_parse",
-        "tex_parse.api",
+        "tex_parse.app_api",
+        "tex_parse.app_api.server",
+        "tex_parse.app_api.routes",
+        "tex_parse.app_api.models",
         "uvicorn",
         "uvicorn.logging",
         "uvicorn.loops",
