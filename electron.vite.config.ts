@@ -28,7 +28,7 @@ export default defineConfig({
   renderer: {
     root: 'src',
     build: {
-      outDir: '../out/renderer',
+      outDir: resolve(__dirname, 'out/renderer'),
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'src/index.html')
