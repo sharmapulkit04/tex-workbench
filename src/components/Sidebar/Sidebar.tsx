@@ -182,10 +182,9 @@ export const Sidebar: React.FC = () => {
             if (!valueToTraces.has(v)) valueToTraces.set(v, []);
             valueToTraces.get(v)!.push(t);
           }
-        } else {
-          if (!valueToTraces.has(UNGROUPED_KEY)) valueToTraces.set(UNGROUPED_KEY, []);
-          valueToTraces.get(UNGROUPED_KEY)!.push(t);
         }
+        // Traces without this key are omitted — the user explicitly
+        // chose to group by this key, so untagged traces are noise.
       }
 
       // Sort group keys alphabetically, ungrouped last
